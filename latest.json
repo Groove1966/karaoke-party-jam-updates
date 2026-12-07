@@ -1,0 +1,11 @@
+{
+  "version": "1.1.0",
+  "notes": "Song library import from OnSong and song files. One-tap updates from your phone (this screen!).",
+  "files": {
+    "linux-arm": {
+      "file": "karaoke-party-jam-armv7",
+      "sha256": "f449a17d11f560f77d1394e387d3bf8029092a5dfd37795ad647253ea7fd6d2d",
+      "size": 7143586
+    }
+  }
+}
