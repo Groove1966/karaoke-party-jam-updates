@@ -1,10 +1,10 @@
 {
-  "version": "1.1.2",
-  "notes": "New: ▶ Play button in the Song library. Pick any song and it starts right away (Host's pick).",
+  "version": "1.1.3",
+  "notes": "Easier importing: pick a genre for each song, and see which songs are already in your library.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "fa72e5df0c816f8b62dfcf48af2313dd4c0af4b815296afe53424f97e330c3b1",
+      "sha256": "d8e6ed009c07ccbd10aa54f798288c6fddd41f98b4f01e316ae27b5e198d5a53",
       "size": 7143586
     }
   }
