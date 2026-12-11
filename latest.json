@@ -1,10 +1,10 @@
 {
-  "version": "1.1.1",
-  "notes": "Better pasting from chord websites: reads the artist and capo, and puts chords on the right words. Shows Capo on the guitar screen.",
+  "version": "1.1.2",
+  "notes": "New: ▶ Play button in the Song library. Pick any song and it starts right away (Host's pick).",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "a293a8f99835724e2bb3f2a4f32b5ad3154e224569b4c04cbb8b6345a69526ad",
+      "sha256": "fa72e5df0c816f8b62dfcf48af2313dd4c0af4b815296afe53424f97e330c3b1",
       "size": 7143586
     }
   }
