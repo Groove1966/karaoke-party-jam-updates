@@ -1,10 +1,10 @@
 {
-  "version": "1.1.0",
-  "notes": "Song library import from OnSong and song files. One-tap updates from your phone (this screen!).",
+  "version": "1.1.1",
+  "notes": "Better pasting from chord websites: reads the artist and capo, and puts chords on the right words. Shows Capo on the guitar screen.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "f449a17d11f560f77d1394e387d3bf8029092a5dfd37795ad647253ea7fd6d2d",
+      "sha256": "a293a8f99835724e2bb3f2a4f32b5ad3154e224569b4c04cbb8b6345a69526ad",
       "size": 7143586
     }
   }
