@@ -1,10 +1,10 @@
 {
-  "version": "1.1.5",
-  "notes": "Import shows each song's first line and lets you type the title and artist (for chord files without a title inside).",
+  "version": "1.1.6",
+  "notes": "Transpose: ♭ / ♯ buttons on the host screen change the key on every chord screen (with capo suggestions). Resets for each new song.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "ddc0b3be47d93af84f85e4352b2131b20320506643b979672bffcb7af552885c",
+      "sha256": "42261792880b3275fdc2f79e866a78756399004b8d358e35d96b516628409390",
       "size": 7143586
     }
   }
