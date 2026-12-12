@@ -1,10 +1,10 @@
 {
-  "version": "1.1.6",
-  "notes": "Transpose: ♭ / ♯ buttons on the host screen change the key on every chord screen (with capo suggestions). Resets for each new song.",
+  "version": "1.1.7",
+  "notes": "Import: shows each song's chorus line and fills in a title guess from the hook (check it, or type over it).",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "42261792880b3275fdc2f79e866a78756399004b8d358e35d96b516628409390",
+      "sha256": "83b4d9990b7ea6f392872b9267802cc5a24776d90198c0a14c19546551b09ac6",
       "size": 7143586
     }
   }
