@@ -1,10 +1,10 @@
 {
-  "version": "1.2.0",
-  "notes": "Band mode! Build setlists (order + key per song), step through them with your band on their own phones and tablets. Each device can follow you or scroll freely, and set its own text size.",
+  "version": "1.3.0",
+  "notes": "Hands-free: Learn timing + Auto-scroll with speed control, page turners (tap a guest in the lobby), smarter song title guess.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "41c8ac810848a8df3c52a534c17c8ba6163d7865aacd26c3c5c8ffd1df72beee",
+      "sha256": "c79cf34d431a35078faee6023cdf53dfcd17862821170437f1ebe80acf16086f",
       "size": 7209122
     }
   }
