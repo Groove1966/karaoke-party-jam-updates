@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice follow test</title>
+<style>
+:root{color-scheme:dark;--bg:#120c24;--bg2:#1d1438;--card:#261a49;--line:#3a2c66;--ink:#f4f0ff;--muted:#a99cd0;--hot:#ff4fa3;--gold:#ffc940;--good:#4ade80}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{padding:12px 16px calc(10px);border-bottom:1px solid var(--line);background:var(--bg2)}
+h1{font-size:20px;margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,button,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+button{font-weight:800;cursor:pointer}
+button.go{background:var(--hot);border:0;color:#fff}
+button.stop{background:var(--good);color:#06210f;border:0}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.status{font-size:14px;color:var(--muted);margin-top:8px}
+.status b{color:var(--ink)}
+.heard{margin-top:6px;font-size:14px;color:var(--gold);min-height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 50vh;position:relative}
+.ln{font-size:24px;font-weight:600;padding:4px 8px;margin:0 -8px;border-radius:10px;color:#cfc6ee;transition:background .2s,color .2s,opacity .2s}
+.ln.past{opacity:.35}
+.ln.cur{color:#fff;background:rgba(255,79,163,.35);box-shadow:inset 4px 0 0 var(--hot)}
+details{margin-top:8px}
+textarea{width:100%;min-height:140px;margin-top:6px}
+.err{color:var(--hot);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎤 Voice follow test</h1>
+  <div class="row">
+    <select id="song" aria-label="Song"></select>
+    <button id="start" class="go">Start listening</button>
+    <button id="back" aria-label="Back a line">◀</button>
+    <button id="fwd" aria-label="Forward a line">▶</button>
+  </div>
+  <details><summary>Paste your own lyrics for this test</summary>
+    <textarea id="own" placeholder="One line of lyrics per line. Chords in [brackets] are ignored."></textarea>
+    <button id="useOwn">Use these lyrics</button>
+  </details>
+  <div class="status" id="status">Needs internet and microphone permission. Play and sing as usual; the pink line should keep up with you.</div>
+  <div class="heard" id="heard" aria-live="polite"></div>
+</header>
+<main id="lyrics" aria-label="Lyrics"></main>
+<script>
+{
+  // Public-domain songs for testing.
+  const SONGS = {
+    'Amazing Grace': `Amazing grace, how sweet the sound
+That saved a wretch like me
+I once was lost, but now am found
+Was blind, but now I see
+'Twas grace that taught my heart to fear
+And grace my fears relieved
+How precious did that grace appear
+The hour I first believed
+Through many dangers, toils and snares
+I have already come
+'Tis grace hath brought me safe thus far
+And grace will lead me home`,
+    'Home on the Range': `Oh give me a home where the buffalo roam
+Where the deer and the antelope play
+Where seldom is heard a discouraging word
+And the skies are not cloudy all day
+Home, home on the range
+Where the deer and the antelope play
+Where seldom is heard a discouraging word
+And the skies are not cloudy all day
+How often at night when the heavens are bright
+With the light from the glittering stars
+Have I stood there amazed and asked as I gazed
+If their glory exceeds that of ours`,
+    'Oh My Darling, Clementine': `In a cavern, in a canyon
+Excavating for a mine
+Dwelt a miner, forty-niner
+And his daughter, Clementine
+Oh my darling, oh my darling
+Oh my darling Clementine
+You are lost and gone forever
+Dreadful sorry, Clementine
+Light she was and like a fairy
+And her shoes were number nine
+Herring boxes without topses
+Sandals were for Clementine`,
+  };
+  const STOP = new Set('a an and the i me my you your to of in on at for with it is was be but or oh so that this there their our we he she his her they not are am as by'.split(' '));
+  const norm = (s) => s.toLowerCase().replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean);
+  const keyWords = (s) => { const w = norm(s); const k = w.filter((x) => !STOP.has(x) && x.length > 2); return k.length ? k : w; };
+
+  const $ = (id) => document.getElementById(id);
+  const sel = $('song'), box = $('lyrics'), status = $('status'), heard = $('heard'), startBtn = $('start');
+  let lines = [], keys = [], cur = 0, rec = null, listening = false, recent = [];
+
+  Object.keys(SONGS).forEach((t) => { const o = document.createElement('option'); o.textContent = t; sel.append(o); });
+
+  function load(text) {
+    lines = text.split(/\r?\n/).map((l) => l.replace(/\[[^\]]*\]/g, '').trim()).filter((l) => l && !/^\{.*\}$/.test(l) && !/^\[.*\]$/.test(l));
+    keys = lines.map(keyWords);
+    cur = 0; recent = [];
+    box.innerHTML = '';
+    lines.forEach((l, i) => { const d = document.createElement('div'); d.className = 'ln'; d.dataset.i = i; d.textContent = l; box.append(d); });
+    paint();
+  }
+
+  function paint() {
+    box.querySelectorAll('.ln').forEach((el) => {
+      const i = Number(el.dataset.i);
+      el.classList.toggle('cur', i === cur);
+      el.classList.toggle('past', i < cur);
+    });
+    const el = box.querySelector('.ln.cur');
+    if (el) box.scrollTo({ top: el.offsetTop - box.clientHeight * 0.3, behavior: 'smooth' });
+  }
+
+  // Look a few lines ahead: if enough of a line's key words were just heard, jump there.
+  function match() {
+    const window = new Set(recent.slice(-14));
+    let best = -1, bestScore = 0;
+    for (let j = cur + 1; j <= Math.min(cur + 3, lines.length - 1); j++) {
+      const k = keys[j];
+      const hits = k.filter((w) => window.has(w)).length;
+      const need = Math.min(2, k.length);
+      const score = hits / k.length - (j - cur - 1) * 0.15;
+      if (hits >= need && score > bestScore) { best = j; bestScore = score; }
+    }
+    // Staying on the current line? Also count how well it matches, for the readout.
+    const nowHits = keys[cur] ? keys[cur].filter((w) => window.has(w)).length : 0;
+    if (best > cur) { cur = best; recent = recent.slice(-4); paint(); }
+    return nowHits;
+  }
+
+  function start() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { status.innerHTML = '<span class="err">This browser has no speech recognition. Try Safari on iPhone or Chrome on Android.</span>'; return; }
+    rec = new SR();
+    rec.lang = 'en-US';
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.onresult = (e) => {
+      let text = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) text += e.results[i][0].transcript + ' ';
+      const w = norm(text);
+      recent = recent.concat(w).slice(-30);
+      const hits = match();
+      heard.textContent = `Heard: “${text.trim()}”`;
+      status.innerHTML = `Listening · line <b>${cur + 1}</b> of ${lines.length} · current line words heard: ${hits}`;
+    };
+    rec.onerror = (e) => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        listening = false; startBtn.textContent = 'Start listening'; startBtn.className = 'go';
+        status.innerHTML = '<span class="err">Microphone or speech permission was refused. Allow it in your browser settings and try again.</span>';
+      } else if (e.error === 'network') {
+        status.innerHTML = '<span class="err">Speech recognition needs internet on this phone.</span>';
+      }
+    };
+    rec.onend = () => { if (listening) { try { rec.start(); } catch { /* restarting */ } } };
+    listening = true;
+    rec.start();
+    startBtn.textContent = 'Stop'; startBtn.className = 'stop';
+    status.textContent = 'Listening… start singing.';
+  }
+
+  function stop() {
+    listening = false;
+    if (rec) rec.stop();
+    startBtn.textContent = 'Start listening'; startBtn.className = 'go';
+    status.textContent = 'Stopped.';
+  }
+
+  startBtn.addEventListener('click', () => (listening ? stop() : start()));
+  $('back').addEventListener('click', () => { cur = Math.max(0, cur - 1); recent = []; paint(); });
+  $('fwd').addEventListener('click', () => { cur = Math.min(lines.length - 1, cur + 1); recent = []; paint(); });
+  sel.addEventListener('change', () => load(SONGS[sel.value]));
+  $('useOwn').addEventListener('click', () => { const t = $('own').value.trim(); if (t) load(t); });
+  load(SONGS[sel.value]);
+}
+</script>
+</body>
+</html>
