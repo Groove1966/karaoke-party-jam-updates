@@ -1,10 +1,10 @@
 {
-  "version": "1.3.0",
-  "notes": "Hands-free: Learn timing + Auto-scroll with speed control, page turners (tap a guest in the lobby), smarter song title guess.",
+  "version": "1.3.1",
+  "notes": "Cleaner song screen: hands-free tools (learn timing, auto-scroll, page turners) are now off by default. Turn them on in Settings & updates.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "c79cf34d431a35078faee6023cdf53dfcd17862821170437f1ebe80acf16086f",
+      "sha256": "c57997c4cb37a8874bd881c5b76a68f092676a94503be0449f6fab6cf8d17dc4",
       "size": 7209122
     }
   }
