@@ -1,11 +1,11 @@
 {
-  "version": "1.1.7",
-  "notes": "Import: shows each song's chorus line and fills in a title guess from the hook (check it, or type over it).",
+  "version": "1.2.0",
+  "notes": "Band mode! Build setlists (order + key per song), step through them with your band on their own phones and tablets. Each device can follow you or scroll freely, and set its own text size.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "83b4d9990b7ea6f392872b9267802cc5a24776d90198c0a14c19546551b09ac6",
-      "size": 7143586
+      "sha256": "41c8ac810848a8df3c52a534c17c8ba6163d7865aacd26c3c5c8ffd1df72beee",
+      "size": 7209122
     }
   }
 }
