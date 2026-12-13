@@ -1,10 +1,10 @@
 {
-  "version": "1.8.0",
-  "notes": "New avatars: 23 Canadian animals as rock and country musicians, from Classic Rock Moose to Kitchen Party Puffin.",
+  "version": "1.9.0",
+  "notes": "Shows who is still joining before you start the vote, vote time setting (20-60s, default 30), and fixes avatar pictures not showing on some iPhones.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "b1506e498af52695eb4bf90ebd7719948cb6ba61b63882fd21c86869961d1716",
+      "sha256": "5f479e5c22e0ce651e506d70b9ea941ce2d75b628f9e5ff568e1ba770e490189",
       "size": 7536802
     }
   }
