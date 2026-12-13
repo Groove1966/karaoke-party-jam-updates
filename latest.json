@@ -1,11 +1,11 @@
 {
-  "version": "1.5.1",
-  "notes": "Makes router firmware upgrades safe: the party app now keeps starting after a GL.iNet upgrade. iPhone backup tip in Settings.",
+  "version": "1.6.0",
+  "notes": "Music avatars! Guests pick one of 12 cartoon characters when they join: The Outlaw, Rock God, Honky-Tonk Queen, Disco Fever and more.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "cdd4f7f75e63cc615156b823ded25fa4effb038b7593c121462a85fbe275cd0b",
-      "size": 7274658
+      "sha256": "3e87045b70cdd78a7a510fbb33ebc452f273b466a973988c3a172df9d123223f",
+      "size": 7340194
     }
   }
 }
