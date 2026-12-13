@@ -1,11 +1,11 @@
 {
-  "version": "1.6.0",
-  "notes": "Music avatars! Guests pick one of 12 cartoon characters when they join: The Outlaw, Rock God, Honky-Tonk Queen, Disco Fever and more.",
+  "version": "1.7.0",
+  "notes": "New avatar art: 15 characters from Select Your Sound (Arena Rock Dad, Lo-Fi Study Potato, Yeehaw Honky-Tonk and more).",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "3e87045b70cdd78a7a510fbb33ebc452f273b466a973988c3a172df9d123223f",
-      "size": 7340194
+      "sha256": "a69aa0409ece1c229c93f50e869d43bc136febb29f434efa1a395a229f54c3b4",
+      "size": 7471266
     }
   }
 }
