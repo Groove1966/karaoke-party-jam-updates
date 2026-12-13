@@ -1,11 +1,11 @@
 {
-  "version": "1.4.0",
-  "notes": "Campfire mode: each phone picks Follow, My pace (your pedal or taps move only your screen) or Swipe. Two people pressing Next together now move one line.",
+  "version": "1.5.0",
+  "notes": "Setup wizard: choose your own host PIN, rename the Wi-Fi, song and pedal tips. New: Backup and Restore your songs in Settings.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "816ae28f9bd465bde2086889c761b320a2b5e52df72aaeb51bdd48078a6bec82",
-      "size": 7209122
+      "sha256": "8adfbb70a33adab23bb18bdc013a0767ed328aefc5bee1c2ccb84987a80ac0c6",
+      "size": 7274658
     }
   }
 }
