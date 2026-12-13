@@ -1,10 +1,10 @@
 {
-  "version": "1.11.1",
-  "notes": "Fix: tapping Speed + / - (or any button) quickly no longer zooms the screen on iPhone.",
+  "version": "1.12.0",
+  "notes": "Band mode: the setlist shows first when you start a set, band members can peek at the set list, and you can hold and drag songs to reorder a setlist.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "2794ab3ac18829973d737a1d0d478fa6ffe637c833d03be288e81665e794a32d",
+      "sha256": "e0ac5ea4fc3037b58eccff9f3302a5e88dc3d0885f6e9e09f293a8ea696edd19",
       "size": 7602338
     }
   }
