@@ -1,10 +1,10 @@
 {
-  "version": "1.11.0",
-  "notes": "Auto scroll for everyone: each player taps Auto on the song screen, sets the speed, and can scroll with a finger any time. Host gets an Auto toggle too.",
+  "version": "1.11.1",
+  "notes": "Fix: tapping Speed + / - (or any button) quickly no longer zooms the screen on iPhone.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "0000aea8059454fbad0b6dbf44baa59a2fa677b2cdf41ad4ef52dd3c929e8264",
+      "sha256": "2794ab3ac18829973d737a1d0d478fa6ffe637c833d03be288e81665e794a32d",
       "size": 7602338
     }
   }
