@@ -1,11 +1,11 @@
 {
-  "version": "1.10.0",
-  "notes": "Edit songs: fix a title, artist or genre with the new Edit button in the Song library. Setlists keep working after a rename.",
+  "version": "1.11.0",
+  "notes": "Auto scroll for everyone: each player taps Auto on the song screen, sets the speed, and can scroll with a finger any time. Host gets an Auto toggle too.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "d89555fc9d0a8f9913c062c4de7c9b2ef15caf08738fe2e03346dd33f21329e7",
-      "size": 7536802
+      "sha256": "0000aea8059454fbad0b6dbf44baa59a2fa677b2cdf41ad4ef52dd3c929e8264",
+      "size": 7602338
     }
   }
 }
