@@ -1,10 +1,10 @@
 {
-  "version": "1.9.2",
-  "notes": "Avatar lineup: 23 Canadian animals (chipmunk removed).",
+  "version": "1.10.0",
+  "notes": "Edit songs: fix a title, artist or genre with the new Edit button in the Song library. Setlists keep working after a rename.",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "da93bae895de5f22a35bda18f706a7d2dfedc61e2b150be70f1ff7f9f1d2b524",
+      "sha256": "d89555fc9d0a8f9913c062c4de7c9b2ef15caf08738fe2e03346dd33f21329e7",
       "size": 7536802
     }
   }
