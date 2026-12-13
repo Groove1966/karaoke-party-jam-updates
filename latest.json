@@ -1,11 +1,11 @@
 {
-  "version": "1.9.1",
-  "notes": "Adds the 24th avatar: Cowgirl Country Chipmunk.",
+  "version": "1.9.2",
+  "notes": "Avatar lineup: 23 Canadian animals (chipmunk removed).",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "24f2fcc12e82a573ad0134ace471c55d9418483d35a2334434a4fd242c75b86d",
-      "size": 7602338
+      "sha256": "da93bae895de5f22a35bda18f706a7d2dfedc61e2b150be70f1ff7f9f1d2b524",
+      "size": 7536802
     }
   }
 }
