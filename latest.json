@@ -1,10 +1,10 @@
 {
-  "version": "1.12.0",
-  "notes": "Band mode: the setlist shows first when you start a set, band members can peek at the set list, and you can hold and drag songs to reorder a setlist.",
+  "version": "1.13.0",
+  "notes": "Songs for the vote: choose which songbook the party vote picks from (All my songs, or a setlist like Campfire).",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "e0ac5ea4fc3037b58eccff9f3302a5e88dc3d0885f6e9e09f293a8ea696edd19",
+      "sha256": "293c1bd05e3f2e0fa6586611375ce881a737086a9a95f8e84bccc9bfd22d79f8",
       "size": 7602338
     }
   }
