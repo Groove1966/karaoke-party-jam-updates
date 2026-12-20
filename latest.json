@@ -1,11 +1,11 @@
 {
-  "version": "1.14.0",
-  "notes": "From the jam: Auto scroll up to Speed 20, guests can fix their name/role/avatar any time (tap your name), avatars groove to the beat, and 3 new avatars: two bass players and a keyboard player.",
+  "version": "1.15.0",
+  "notes": "New: Nashville number chart (tap Chart on the song screen). Also from the jam: Auto scroll to Speed 20, fix your name/role/avatar any time, grooving avatars, and 3 new avatars (two bass players, a keyboard player).",
   "files": {
     "linux-arm": {
       "file": "karaoke-party-jam-armv7",
-      "sha256": "4692a685825620b59b5927fd4d7b32c2cfdd8dd84377428f18bf50b4e3fdf8cd",
-      "size": 7602338
+      "sha256": "7ab115070e02daa37c4042cffc14ae280ff0117db151beaffa153b143c5934f6",
+      "size": 7667874
     }
   }
 }
